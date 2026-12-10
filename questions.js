@@ -11,7 +11,9 @@
 //  ⚠️ Règles à respecter :
 //    - Chaque bloc { ... } est suivi d'une virgule, sauf (facultatif) le dernier.
 //    - Si ton texte contient un guillemet ", écris plutôt des apostrophes ’ ou « ».
-//    - Tu peux mettre autant de questions que tu veux : le jeu en tire 10 au hasard.
+//    - Les questions sont posées DANS CET ORDRE, avec les réponses DANS CET ORDRE,
+//      pour que ce soit juste pour tout le monde.
+//    - Le jeu utilise les 10 premières questions de la liste.
 // =====================================================================
 
 const QUESTIONS = [

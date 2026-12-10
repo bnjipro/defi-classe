@@ -238,3 +238,137 @@ input:focus {
   h1 { font-size: 1.8rem; }
   .carte { padding: 22px; }
 }
+
+
+/* =====================================================================
+   NOUVEAUTÉS : avatar, combo, jokers, bouton son, confettis
+   ===================================================================== */
+
+/* Le titre « Choisis ton avatar » a le même style que les autres étiquettes */
+.label {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 16px 0 8px;
+}
+
+/* --- Choix de l'avatar --- */
+.choix-avatar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.avatar {
+  font-size: 2rem;
+  width: 58px;
+  height: 58px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: #f3f0ff;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.avatar:hover { transform: scale(1.12); }
+
+.avatar.choisi {
+  border-color: var(--violet);
+  background: var(--jaune);
+  transform: scale(1.15);
+}
+
+.regles {
+  margin-top: 18px;
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* --- Combo 🔥 --- */
+.combo {
+  min-height: 1.6em;
+  margin: 8px 0 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ea580c;
+}
+
+.combo.en-feu {
+  animation: flamme 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes flamme {
+  from { transform: scale(1);    text-shadow: 0 0 4px #fdba74; }
+  to   { transform: scale(1.12); text-shadow: 0 0 14px #f97316; }
+}
+
+/* --- Jokers --- */
+.jokers {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.joker {
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: 3px dashed var(--violet);
+  border-radius: 14px;
+  background: #f3f0ff;
+  color: var(--violet);
+  cursor: pointer;
+}
+
+.joker:hover:not(:disabled) { background: var(--jaune); }
+
+.joker:disabled {
+  opacity: 0.35;
+  cursor: default;
+  text-decoration: line-through;
+}
+
+/* Réponses supprimées par le 50/50 */
+.reponse.cachee {
+  visibility: hidden;
+}
+
+/* --- Bouton son --- */
+.bouton-son {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  font-size: 1.6rem;
+  width: 54px;
+  height: 54px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+/* --- Grand avatar sur l'écran de fin --- */
+.avatar-fin {
+  font-size: 4rem;
+  margin: 0;
+}
+
+/* --- Confettis --- */
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  pointer-events: none; /* on peut cliquer « à travers » les confettis */
+  z-index: 20;
+  animation: chute linear forwards;
+}
+
+@keyframes chute {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
