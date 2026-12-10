@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Défi de la classe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="carte">
+
+    <!-- ========== ÉCRAN 1 : ACCUEIL ========== -->
+    <section id="ecran-accueil" class="ecran actif">
+      <h1>🏆 Défi de la classe</h1>
+      <p class="sous-titre">10 questions · 15 secondes chacune · réponds vite pour gagner plus de points !</p>
+      <label for="prenom">Ton prénom :</label>
+      <input id="prenom" type="text" maxlength="20" placeholder="Ex. : Léa" autocomplete="off">
+      <p id="erreur-prenom" class="erreur"></p>
+      <button id="bouton-commencer" class="bouton">Commencer 🚀</button>
+    </section>
+
+    <!-- ========== ÉCRAN 2 : QUESTIONS ========== -->
+    <section id="ecran-jeu" class="ecran">
+      <div class="infos">
+        <span id="compteur">Question 1 / 10</span>
+        <span id="score-actuel">0 pt</span>
+      </div>
+
+      <!-- Barre de temps : sa largeur diminue pendant 15 secondes -->
+      <div class="barre-fond">
+        <div id="barre-temps" class="barre-temps"></div>
+      </div>
+      <p id="secondes" class="secondes">15 s</p>
+
+      <h2 id="texte-question">…</h2>
+      <div id="zone-reponses" class="reponses">
+        <!-- Les 4 boutons de réponse sont créés par script.js -->
+      </div>
+      <p id="message-reponse" class="message-reponse"></p>
+    </section>
+
+    <!-- ========== ÉCRAN 3 : RÉSULTAT ========== -->
+    <section id="ecran-fin" class="ecran">
+      <h1>Bravo <span id="prenom-fin"></span> !</h1>
+      <p class="grand-score"><span id="score-final">0</span> points</p>
+      <p id="bonnes-reponses" class="sous-titre"></p>
+      <p id="message-fin" class="message-fin"></p>
+      <button id="bouton-copier" class="bouton">📋 Copier mon score</button>
+      <p id="confirmation-copie" class="confirmation"></p>
+      <button id="bouton-rejouer" class="bouton bouton-secondaire">🔁 Rejouer</button>
+    </section>
+
+  </main>
+
+  <!-- On charge d'abord les questions, puis le jeu -->
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
